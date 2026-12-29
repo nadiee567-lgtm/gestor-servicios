@@ -1,0 +1,3 @@
+#!/bin/sh
+# Usa el Python del sistema: es el que trae PyGObject.
+cd "$(dirname "$(readlink -f "$0")")" && exec /usr/bin/python3 -m churros_servicios "$@"

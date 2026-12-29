@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Servicios
+Comment=Enciende, apaga y arregla los servicios de tu PC
+Exec=churros-servicios
+Icon=preferences-system-symbolic
+Categories=System;Settings;
+Keywords=systemd;servicios;arranque;
