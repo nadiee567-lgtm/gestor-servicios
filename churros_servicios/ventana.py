@@ -8,7 +8,7 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Adw, Gdk, GLib, Gtk, Pango  # noqa: E402
 
-from . import APP_ID  # noqa: E402
+from . import APP_ID, VERSION  # noqa: E402
 from .catalogo import CATALOGO, GRUPOS, OTROS, aviso, grupo, que_hace, titulo  # noqa: E402
 from .errores import informe, log  # noqa: E402
 from .explicar import explicar  # noqa: E402
@@ -227,6 +227,16 @@ class Detalle(Adw.NavigationPage):
         self.sd.arranque(self.nombre, activar, fin)
 
 
+def acerca(ventana):
+    d = Adw.AboutDialog(
+        application_name='Servicios', application_icon='preferences-system-symbolic', version=VERSION,
+        developer_name='nadiee567', website='https://churroslinux.org', copyright='© 2026 nadiee567',
+        license_type=Gtk.License.GPL_3_0_ONLY,
+        comments='Hecho para ChurrOS. Puedes usarlo, compartirlo y cambiarlo, pero conserva los créditos y la licencia GPL 3.')
+    d.add_link('Código fuente', 'https://github.com/nadiee567-lgtm/gestor-servicios')
+    d.present(ventana)
+
+
 class Ventana(Adw.ApplicationWindow):
     def __init__(self, app, sd):
         super().__init__(application=app, title='Servicios', default_width=640, default_height=720,
@@ -243,6 +253,9 @@ class Ventana(Adw.ApplicationWindow):
         boton = Gtk.ToggleButton(icon_name='system-search-symbolic', tooltip_text='Buscar')
         boton.bind_property('active', lupa, 'search-mode-enabled', 2 | 1)
         cabeza.pack_start(boton)
+        self.b_acerca = Gtk.Button(icon_name='dialog-information-symbolic', tooltip_text='Acerca de')
+        self.b_acerca.connect('clicked', lambda _b: acerca(self))
+        cabeza.pack_start(self.b_acerca)
         self.todos = Gtk.ToggleButton(label='Ver todos')
         self.todos.connect('toggled', lambda _b: self._armar())
         cabeza.pack_end(self.todos)

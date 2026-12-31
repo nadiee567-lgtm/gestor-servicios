@@ -12,6 +12,7 @@ gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Adw, Gdk, GLib, Graphene, Gtk
 
+from churros_servicios import VERSION
 from churros_servicios import ventana as v
 from churros_servicios.nucleo import Systemd
 from tests import test_systemd as base
@@ -143,6 +144,14 @@ class Ventana(base.ConSystemd):
             self.w._armar()
             self.assertEqual([self.fila(n).get_title() for n in ('base', 'hija', 'vital')],
                              [f'Wi-Fi ({P}base)', f'Wi-Fi ({P}hija)', P + 'vital'])
+
+    def test_08_acerca_de(self):
+        self.w.b_acerca.emit('clicked')
+        self.assertTrue(hasta(self.w.get_visible_dialog))
+        d = self.w.get_visible_dialog()
+        self.assertEqual((d.get_license_type(), d.get_website(), d.get_version()),
+                         (Gtk.License.GPL_3_0_ONLY, 'https://churroslinux.org', VERSION))
+        self.foto('acerca')
 
 
 if __name__ == '__main__':

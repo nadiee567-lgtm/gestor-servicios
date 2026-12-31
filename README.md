@@ -44,3 +44,10 @@ Para pedir la contraseña hace falta un agente de polkit en la sesión.
 ```
 
 Usan servicios de mentira en el systemd de tu sesión y abren ventanas de prueba.
+
+## Licencia
+
+[GPL-3.0-only](LICENSE), la misma que ChurrOS. © 2026 nadiee567.
+
+Puedes usarlo, compartirlo y cambiarlo. Si lo distribuyes, conserva los créditos y esta licencia, di qué cambiaste y
+entrega el código.
