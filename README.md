@@ -35,7 +35,7 @@ Para pedir la contraseña hace falta un agente de polkit en la sesión.
 
 - Si matan la app a la fuerza durante los 15 segundos, el servicio se queda apagado.
 - Solo explica los fallos comunes que hay en `explicar.py`.
-- Falta probar: encender y apagar servicios reales con contraseña, sesiones completas de Plasma, Xfce y Niri, Arch y ARM.
+- Probado con servicios reales y contraseña en ChurrOS 1.6 (Niri). Falta: sesiones completas de Plasma y Xfce, y ARM.
 
 ## Pruebas
 

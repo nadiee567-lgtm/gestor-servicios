@@ -1,5 +1,7 @@
 """La ventana. Solo usa GTK 4.18 y libadwaita 1.7 (Debian 13), sin nada propio de un
 compositor: por eso sirve igual en Niri, KDE Plasma y Xfce, en Wayland o en Xorg."""
+from collections import Counter
+
 import gi
 
 gi.require_version('Gtk', '4.0')
@@ -41,15 +43,15 @@ class Interruptor(Gtk.Switch):
 
 
 class Fila(Adw.ActionRow):
-    def __init__(self, ventana, s):
-        super().__init__(title=titulo(s.nombre), subtitle=que_hace(s), use_markup=False,
+    def __init__(self, ventana, s, letrero):
+        super().__init__(title=letrero, subtitle=que_hace(s), use_markup=False,
                          activatable=True, subtitle_lines=2)
         self.nombre = s.nombre
         self.busqueda = f'{s.nombre} {titulo(s.nombre)} {que_hace(s)}'.casefold()
         self.letrero = Gtk.Label(css_classes=['caption', 'dim-label'])
         self.add_suffix(self.letrero)
         self.interruptor = Interruptor(lambda on: ventana.cambiar(s.nombre, on))
-        self.interruptor.update_property([Gtk.AccessibleProperty.LABEL], [titulo(s.nombre)])
+        self.interruptor.update_property([Gtk.AccessibleProperty.LABEL], [letrero])
         self.add_suffix(self.interruptor)
         if protegido(s.nombre):
             self.interruptor.set_sensitive(False)
@@ -287,10 +289,14 @@ class Ventana(Adw.ApplicationWindow):
         grupos = {}
         servicios = sorted(self.sd.servicios.values(), key=lambda s: titulo(s.nombre).casefold())
         self.con_fallos = sorted(s.nombre for s in servicios if s.fallo)
+        iguales = Counter(titulo(s.nombre) for s in servicios)      # iwd y wpa_supplicant se llaman igual
         for s in servicios:
             if not (busca or self.todos.get_active() or s.fallo or s.nombre in CATALOGO):
                 continue
-            fila = Fila(self, s)
+            letrero = titulo(s.nombre)
+            if iguales[letrero] > 1:
+                letrero += f" ({s.nombre.removesuffix('.service')})"
+            fila = Fila(self, s, letrero)
             if busca and busca not in fila.busqueda:
                 continue
             self.filas[s.nombre] = fila

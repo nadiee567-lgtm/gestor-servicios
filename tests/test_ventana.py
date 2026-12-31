@@ -5,6 +5,7 @@ Con CAPTURAS=/carpeta guarda una imagen de cada pantalla.
 import os
 import time
 import unittest
+from unittest import mock
 
 import gi
 gi.require_version('Gtk', '4.0')
@@ -135,6 +136,13 @@ class Ventana(base.ConSystemd):
         self.assertTrue(hasta(lambda: list(self.w.filas) == [P + 'base.service']))
         self.w.buscador.set_text('zzzz')
         self.assertTrue(hasta(lambda: isinstance(self.w.hueco.get_child(), Adw.StatusPage)))
+
+    def test_07_dos_con_el_mismo_nombre_se_distinguen(self):
+        ficha = {'nombre': 'Wi-Fi', 'que': 'x', 'grupo': 'Conexiones'}
+        with mock.patch.dict(v.CATALOGO, {P + 'base.service': ficha, P + 'hija.service': ficha}):
+            self.w._armar()
+            self.assertEqual([self.fila(n).get_title() for n in ('base', 'hija', 'vital')],
+                             [f'Wi-Fi ({P}base)', f'Wi-Fi ({P}hija)', P + 'vital'])
 
 
 if __name__ == '__main__':
